@@ -86,11 +86,6 @@ export default function App() {
             );
           })}
         </nav>
-
-        <div className="sidebar-foot">
-          <p className="sidebar-foot-title">晴光社區服務中心</p>
-          <p>內部營運工具・示範資料</p>
-        </div>
       </aside>
 
       <main className="main">

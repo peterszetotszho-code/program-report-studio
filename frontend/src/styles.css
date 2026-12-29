@@ -189,20 +189,6 @@ textarea {
   box-shadow: inset 3px 0 0 var(--teal-bright);
 }
 
-.sidebar-foot {
-  margin-top: auto;
-  padding: 16px 8px 0;
-  border-top: 1px solid rgba(231, 246, 243, 0.14);
-  color: #8fb2ad;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.sidebar-foot-title {
-  color: #d9ece9;
-  font-weight: 600;
-}
-
 .main {
   min-width: 0;
   padding: 34px 36px 52px;
@@ -1731,8 +1717,7 @@ table.data td.table-empty {
     scrollbar-width: thin;
   }
 
-  .nav-label,
-  .sidebar-foot {
+  .nav-label {
     display: none;
   }
 
