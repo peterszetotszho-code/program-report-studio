@@ -2,7 +2,7 @@
 
 ## What this is
 
-NGO Report Assistant (NGO 服務報告助手) is a small full-stack system that turns activity records into a human-reviewed service report. It was built as a portfolio project modelled on the day-to-day reporting work of a Hong Kong NGO community service centre:
+Program Report Studio is a small full-stack system that turns activity records into a human-reviewed service report. It was built as a portfolio project modelled on the day-to-day reporting work of a Hong Kong NGO community service centre:
 
 1. Import activity attendance records (CSV/XLSX), with per-row validation errors.
 2. Manage the records.

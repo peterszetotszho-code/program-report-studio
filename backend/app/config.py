@@ -48,19 +48,19 @@ def load_settings(
 ) -> Settings:
     """Build settings from env vars plus explicit ``create_app`` overrides.
 
-    Demo-mode resolution order: explicit argument, ``NGO_DEMO_MODE`` env var,
+    Demo-mode resolution order: explicit argument, ``PRS_DEMO_MODE`` env var,
     an injected ``llm_client`` (API mode), then presence of ``DEEPSEEK_API_KEY``.
     """
     repo_root = Path(__file__).resolve().parents[2]
 
     if db_path is None:
-        env_db = os.environ.get("NGO_DB_PATH", "").strip()
-        resolved_db = Path(env_db) if env_db else repo_root / "data" / "ngo.db"
+        env_db = os.environ.get("PRS_DB_PATH", "").strip()
+        resolved_db = Path(env_db) if env_db else repo_root / "data" / "program-report-studio.db"
     else:
         resolved_db = Path(db_path)
 
     api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip() or None
-    env_demo = _parse_demo_flag(os.environ.get("NGO_DEMO_MODE", ""))
+    env_demo = _parse_demo_flag(os.environ.get("PRS_DEMO_MODE", ""))
 
     if demo_mode is not None:
         demo = bool(demo_mode)
@@ -79,7 +79,7 @@ def load_settings(
     else:
         llm_mode = "deepseek"
 
-    raw_origins = os.environ.get("NGO_CORS_ORIGINS", "").strip()
+    raw_origins = os.environ.get("PRS_CORS_ORIGINS", "").strip()
     if raw_origins:
         origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
     else:

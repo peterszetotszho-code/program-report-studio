@@ -1,6 +1,6 @@
-# NGO 服務報告助手 · NGO Report Assistant
+# Program Report Studio
 
-[![CI](https://github.com/peterszetotszho-code/ngo-report-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/peterszetotszho-code/ngo-report-assistant/actions/workflows/ci.yml)
+[![CI](https://github.com/peterszetotszho-code/program-report-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/peterszetotszho-code/program-report-studio/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.170-009688?logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
@@ -105,12 +105,12 @@ Both are served by the backend at `/sample-data/...` and linked from the import 
 
 | Environment variable | Default | Notes |
 |---|---|---|
-| `NGO_DB_PATH` | `<repo>/data/ngo.db` | SQLite file; parent directories are created. |
-| `NGO_DEMO_MODE` | unset | `1`/`true` forces the deterministic template; `0`/`false` forces API mode; unset = demo when no key. |
+| `PRS_DB_PATH` | `<repo>/data/program-report-studio.db` | SQLite file; parent directories are created. |
+| `PRS_DEMO_MODE` | unset | `1`/`true` forces the deterministic template; `0`/`false` forces API mode; unset = demo when no key. |
 | `DEEPSEEK_API_KEY` | — | When present (and not forcing demo), reports are drafted by DeepSeek. |
 | `DEEPSEEK_MODEL` | `deepseek-chat` | Model name. |
 | `DEEPSEEK_BASE_URL` | `https://api.deepseek.com` | OpenAI-compatible chat completions endpoint base. |
-| `NGO_CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated origins allowed in dev. |
+| `PRS_CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated origins allowed in dev. |
 
 Example (PowerShell): `$env:DEEPSEEK_API_KEY="sk-..."` before starting uvicorn. Never commit `.env` or keys.
 

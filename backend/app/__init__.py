@@ -25,7 +25,7 @@ def create_app(
     """Build the FastAPI app, initialising the SQLite schema.
 
     Args:
-        db_path: SQLite file path; defaults to ``NGO_DB_PATH`` or ``<repo>/data/ngo.db``.
+        db_path: SQLite file path; defaults to ``PRS_DB_PATH`` or ``<repo>/data/program-report-studio.db``.
         llm_client: Object with ``complete(messages) -> str``; used unless demo mode is on.
         demo_mode: Force demo (``True``) or API mode (``False``); ``None`` uses env rules.
     """

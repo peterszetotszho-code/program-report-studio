@@ -1,4 +1,4 @@
-"""Shared fixtures and black-box helpers for the NGO Report Assistant tests.
+"""Shared fixtures and black-box helpers for the Program Report Studio tests.
 
 Tests only talk to the app through its public HTTP API and the documented
 ``create_app`` factory. No test requires network access or a real API key.

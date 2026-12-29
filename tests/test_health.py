@@ -21,7 +21,7 @@ def test_health_custom_llm_mode(api_client: TestClient) -> None:
 
 
 def test_env_without_api_key_defaults_to_demo(tmp_path, monkeypatch) -> None:
-    monkeypatch.delenv("NGO_DEMO_MODE", raising=False)
+    monkeypatch.delenv("PRS_DEMO_MODE", raising=False)
     monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
     app = create_app(db_path=tmp_path / "env.db")
     with TestClient(app) as client:
@@ -33,7 +33,7 @@ def test_env_without_api_key_defaults_to_demo(tmp_path, monkeypatch) -> None:
 def test_env_demo_mode_off_without_key_is_api_mode_and_generate_503(
     tmp_path, monkeypatch
 ) -> None:
-    monkeypatch.setenv("NGO_DEMO_MODE", "0")
+    monkeypatch.setenv("PRS_DEMO_MODE", "0")
     monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
     app = create_app(db_path=tmp_path / "env.db")
     with TestClient(app) as client:

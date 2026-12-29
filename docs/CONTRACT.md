@@ -1,4 +1,4 @@
-# NGO Report Assistant — Build Contract
+# Program Report Studio — Build Contract
 
 Single source of truth for parallel build agents. Do not deviate from API shapes or behaviour below. If something is ambiguous, choose the simplest option consistent with this document and note it in your final report.
 
@@ -11,7 +11,7 @@ UI language: Traditional Chinese (zh-HK). Report text: Traditional Chinese. Repo
 ## Repo layout
 
 ```
-ngo-report-assistant/
+program-report-studio/
   backend/app/
     __init__.py        # exports create_app()
     main.py            # app = create_app()
@@ -38,14 +38,14 @@ ngo-report-assistant/
 - `backend/app/main.py` MUST define `app = create_app()`.
 - `llm_client`: any object with `complete(messages: list[dict]) -> str` (used by tests). When provided, it is used unless `demo_mode=True`.
 - Env vars:
-  - `NGO_DB_PATH` — default `<repo>/data/ngo.db` (create parent dirs).
-  - `NGO_DEMO_MODE` — `1/true` forces demo, `0/false` forces API mode; unset = demo if no `DEEPSEEK_API_KEY`.
+  - `PRS_DB_PATH` — default `<repo>/data/program-report-studio.db` (create parent dirs).
+  - `PRS_DEMO_MODE` — `1/true` forces demo, `0/false` forces API mode; unset = demo if no `DEEPSEEK_API_KEY`.
   - `DEEPSEEK_API_KEY`, `DEEPSEEK_MODEL` (default `deepseek-chat`), `DEEPSEEK_BASE_URL` (default `https://api.deepseek.com`).
-  - `NGO_CORS_ORIGINS` — default `http://localhost:5173,http://127.0.0.1:5173`.
+  - `PRS_CORS_ORIGINS` — default `http://localhost:5173,http://127.0.0.1:5173`.
 - If API mode is active but there is no client and no key, `POST /api/reports/generate` returns 503 `{"detail": "未設定 DEEPSEEK_API_KEY"}`.
 - SQLite: a fresh connection per request (no ORM required). Create schema on `create_app`.
 - Serve `frontend/dist` if it exists: mount `/assets` static, SPA fallback for non-`/api`, non-`/sample-data` GET paths returning `index.html`. Mount `/sample-data` -> repo `sample_data/` directory if it exists. Never shadow `/api`.
-- CORS enabled for `NGO_CORS_ORIGINS`.
+- CORS enabled for `PRS_CORS_ORIGINS`.
 
 ## Database schema
 
@@ -187,7 +187,7 @@ Deterministic, zh-HK, four headings in order:
 - Vite + React (JSX), plain CSS (no UI library, no chart library). `npm run build` must succeed and produce `frontend/dist`.
 - Vite dev proxy: `/api` and `/sample-data` -> `http://127.0.0.1:8000`.
 - Single-page app with top/side navigation, 4 views: `匯入資料`, `活動記錄`, `統計圖表`, `服務報告`.
-- Design: clean professional, light background, teal/green accent, cards, rounded corners, readable Chinese typography; responsive down to tablet width. No emoji in headings. Show product name `NGO 服務報告助手` and subtitle `數字由程式計算・AI 只寫文字・人手指令審批`.
+- Design: clean professional, light background, teal/green accent, cards, rounded corners, readable Chinese typography; responsive down to tablet width. No emoji in headings. Show product name `Program Report Studio` and subtitle `數字由程式計算・AI 只寫文字・人手指令審批`.
 - 匯入資料: file input (accept `.csv,.xlsx`), upload button, loading state, error banner with `detail`, result summary (匯入成功數 / 失敗數), errors table (列號/欄位/訊息), recent imports table; instructions for required columns; link `下載範例 CSV` -> `/sample-data/activities_sample.csv` and `下載錯誤示範 CSV` -> `/sample-data/activities_with_errors.csv`.
 - 活動記錄: filters (由日期/至日期/類別), table (日期, 活動名稱, 類別, 參加人數, 義工人數, 義工時數, 備註, 操作), add/edit form (modal or inline panel), delete with `confirm()`, refresh after mutations. Show empty state.
 - 統計圖表: period filter (from/to), four stat cards, monthly bar chart built from CSS/SVG (attendee visits per month; show label + value), by-category table, by-month table. Re-fetch stats when filter changes.
@@ -216,7 +216,7 @@ Deterministic, zh-HK, four headings in order:
 
 ## README / docs
 
-- README.md: overview, screenshot placeholder (real screenshots added later by lead if available), features, architecture (mermaid), quickstart, env vars, API table, number-check & approval workflow, sample data, tests & CI, "AI usage & verification" section, limitations / out of scope, repo link `https://github.com/peterszetotszho-code/ngo-report-assistant`.
+- README.md: overview, screenshot placeholder (real screenshots added later by lead if available), features, architecture (mermaid), quickstart, env vars, API table, number-check & approval workflow, sample data, tests & CI, "AI usage & verification" section, limitations / out of scope, repo link `https://github.com/peterszetotszho-code/program-report-studio`.
 - docs/ARCHITECTURE.md: data flow, schema, decisions & trade-offs (numbers computed in SQL; LLM read-only; deterministic demo mode; stored snapshot for reproducibility; approval gate), number-check algorithm, agent prompt design, what was deliberately excluded, future work.
 
 ## Ownership (parallel agents)
