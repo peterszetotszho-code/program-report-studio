@@ -66,7 +66,6 @@ export default function App() {
           </span>
           <div className="brand-text">
             <div className="brand-name">NGO 服務報告助手</div>
-            <div className="brand-sub">數字由程式計算・AI 只寫文字・人手指令審批</div>
           </div>
         </div>
 
