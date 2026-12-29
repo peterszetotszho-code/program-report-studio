@@ -41,7 +41,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = `${VIEW_TITLES[route.view] || '匯入資料'}｜NGO 服務報告助手`;
+    document.title = `${VIEW_TITLES[route.view] || '匯入資料'}｜Program Report Studio`;
     window.scrollTo({ top: 0 });
   }, [route.view, route.reportId]);
 
@@ -65,7 +65,7 @@ export default function App() {
             <Icon name="document" size={22} />
           </span>
           <div className="brand-text">
-            <div className="brand-name">NGO 服務報告助手</div>
+            <div className="brand-name">Program Report Studio</div>
           </div>
         </div>
 

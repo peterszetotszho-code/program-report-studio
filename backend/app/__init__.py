@@ -1,4 +1,4 @@
-"""NGO Report Assistant backend application factory."""
+"""Program Report Studio backend application factory."""
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ def create_app(
     settings = load_settings(db_path=db_path, llm_client=llm_client, demo_mode=demo_mode)
     init_db(settings.db_path)
 
-    app = FastAPI(title="NGO 服務報告助手 API", version="1.0.0")
+    app = FastAPI(title="Program Report Studio API", version="1.0.0")
     app.state.settings = settings
     app.state.llm_client = llm_client
 
